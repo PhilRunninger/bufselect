@@ -54,7 +54,12 @@ function! bufselect#RefreshBufferList(currentLine)   " {{{1
     " Move to a window whose buffer can be switched.
     let availableWindows = filter(range(1,winnr('$')), {_,v -> getwinvar(v,'&winfixbuf')==0})
     if empty(availableWindows)
-        new
+        let writeableBuffers = filter(range(1,bufnr('$')), {_,v -> bufexists(v) && buflisted(v) && getbufvar(v,'&modifiable')==1 && getbufvar(v,'&buftype')!='nofile'})
+        if empty(writeableBuffers)
+            new
+        else
+            execute 'sbuffer ' . writeableBuffers[0]
+        endif
     elseif index(availableWindows, winnr()) == -1
         execute availableWindows[0] . 'wincmd w'
     endif
