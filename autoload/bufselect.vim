@@ -26,7 +26,7 @@ let s:defaultSettings =
         \ },
         \ 'sortOrder':   'Name',
         \ 'win': {
-            \ 'config':  {'border': 'double'},
+            \ 'config':  {},
             \ 'hl':      ''
         \ },
     \ }
